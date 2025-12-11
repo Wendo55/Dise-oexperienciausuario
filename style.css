@@ -1,0 +1,325 @@
+/* BODY Y APP */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #f0f2f5;
+}
+.app-container { display: flex; height: 100vh; position: relative; }
+
+/* SIDEBAR */
+.sidebar {
+  width: 250px;
+  background: #25305f;
+  color: white;
+  padding: 20px 10px;
+}
+.dept-item {
+  padding: 12px;
+  margin: 6px 0;
+  background: #32427d;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: .2s;
+}
+.dept-item:hover { background: #4155a1; }
+.dept-item.active { background: #1a73e8; }
+
+/* MAIN PANEL */
+.main-panel { flex: 1; padding: 30px; position: relative; overflow-y: auto; }
+.r-logo { position: absolute; top: 20px; left: 280px; width: 120px; z-index: 10; }
+.welcome { text-align: center; margin-top: 100px; color: #25305f; }
+.welcome-logo { width: 150px; }
+
+/* BOTÓN IA */
+.ia-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: white;
+  border: 2px solid #1a73e8;
+  padding: 10px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: .2s;
+}
+.ia-btn:hover { background: #e8f0fe; color: #1a73e8; }
+
+/* GRID PERSONAS */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.person-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #fff;
+  color: black;
+  padding: 1rem;
+  border-radius: 0.8rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  width: 250px;
+  position: relative;
+  margin: 0.5rem;
+}
+.photo-container { position: relative; }
+.person-card img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.status-dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid white;
+  cursor: pointer;
+}
+.available { background-color: #00aa44; }
+.busy { background-color: #cc0000; }
+.away { background-color: #ffaa00; }
+.tooltip {
+  position: absolute;
+  top: -20px;
+  right: 0;
+  background-color: #333;
+  color: white;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.3rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  display: none;
+}
+.info { text-align: center; margin-top: 0.5rem; }
+.contact-btn {
+  margin-top: 0.8rem;
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #25305f;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+.contact-btn:hover { background-color: #1a26cc; }
+
+/* CHAT */
+.chat-modal {
+  position: fixed;
+  bottom: 25px;
+  right: 20px;
+  width: 380px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+  overflow: hidden;
+  border: 2px solid #1a73e8;
+  display: none;
+  flex-direction: column;
+  animation: pop .25s ease;
+}
+@keyframes pop { from { transform: scale(.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.chat-header { background: #25305f; color: white; padding: 12px; font-size: 17px; font-weight: bold; }
+.chat-body { height: 300px; overflow-y: auto; padding: 12px; background: #f7f9fc; }
+.msg { max-width: 80%; padding: 10px 14px; border-radius: 12px; margin-bottom: 10px; font-size: 14px; }
+.user { background: #d1e0ff; margin-left: auto; border-bottom-right-radius: 2px; }
+.assistant { background: #e6e6e6; margin-right: auto; border-bottom-left-radius: 2px; }
+.chat-footer { padding: 10px; display: flex; gap: 6px; border-top: 1px solid #ccc; }
+.chat-footer input { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #aaa; }
+.chat-footer button { background: #1a73e8; color: white; border: none; padding: 10px; border-radius: 10px; cursor: pointer; }
+.typing { font-size: 13px; color: #666; padding-left: 5px; }
+
+/* INSTALAR APP */
+#installBtn {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 20px;
+  background: #1a73e8;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 9999;
+}
+
+/* ============================================ */
+/* DISEÑO MÓVIL LIMPIO Y SIMPLE */
+/* ============================================ */
+@media screen and (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+  }
+
+  /* LOGO EN TOP */
+  .r-logo {
+    position: static;
+    width: 90px;
+    margin: 15px auto 10px;
+    display: block;
+  }
+
+  /* SIDEBAR HORIZONTAL SIMPLE */
+  .sidebar {
+    width: 100%;
+    display: flex;
+    overflow-x: auto;
+    padding: 10px;
+    gap: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .sidebar::-webkit-scrollbar {
+    height: 4px;
+  }
+  
+  .sidebar::-webkit-scrollbar-thumb {
+    background: #1a73e8;
+    border-radius: 4px;
+  }
+
+  .dept-item {
+    flex: 0 0 auto;
+    font-size: 14px;
+    padding: 10px 16px;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  /* PANEL PRINCIPAL */
+  .main-panel {
+    padding: 15px;
+    overflow-y: auto;
+  }
+
+  /* WELCOME */
+  .welcome {
+    margin-top: 30px;
+  }
+  
+  .welcome h1 {
+    font-size: 24px;
+  }
+  
+  .welcome p {
+    font-size: 14px;
+  }
+
+  .welcome-logo {
+    width: 100px;
+  }
+
+  /* BOTÓN IA */
+  .ia-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 15px;
+    top: auto;
+    padding: 14px 18px;
+    font-size: 16px;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  /* GRID */
+  .grid {
+    gap: 15px;
+    margin-top: 15px;
+  }
+
+  .person-card {
+    width: 100%;
+    max-width: 400px;
+    padding: 15px;
+  }
+
+  .person-card img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .person-card h3 {
+    font-size: 16px;
+    margin: 10px 0 5px;
+  }
+
+  .person-card p {
+    font-size: 13px;
+    margin: 4px 0;
+  }
+
+  /* CHAT */
+  .chat-modal {
+    width: calc(100vw - 20px);
+    max-width: 100%;
+    height: 70vh;
+    bottom: 10px;
+    right: 10px;
+    left: 10px;
+    margin: 0 auto;
+  }
+
+  .chat-body {
+    height: calc(70vh - 110px);
+  }
+
+  .chat-footer input,
+  .chat-footer button {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  /* INSTALAR */
+  #installBtn {
+    bottom: 85px;
+    right: 15px;
+    padding: 10px 18px;
+    font-size: 13px;
+  }
+
+  /* Botón de cerrar chat */
+.close-chat-btn {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  font-size: 24px;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  line-height: 1;
+}
+
+.close-chat-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-50%) rotate(90deg);
+}
+
+.close-chat-btn:active {
+  transform: translateY(-50%) scale(0.9);
+}
+
+.chat-header {
+  position: relative;
+  padding-right: 60px;
+}
+}

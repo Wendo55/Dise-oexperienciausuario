@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asistente TecNM</title>
+
+<!-- PWA -->
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TecNM">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="theme-color" content="#25305f">
+<meta name="description" content="Directorio y asistente virtual del TecNM Campus Monclova">
+
+<!-- CSS externo -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+  <div class="sidebar">
+    <div class="dept-item" onclick="showDept('Académicos')">Académicos</div>
+    <div class="dept-item" onclick="showDept('Finanzas')">Finanzas</div>
+    <div class="dept-item" onclick="showDept('Vinculación')">Vinculación</div>
+    <div class="dept-item" onclick="showDept('Coordinadores')">Coordinadores</div>
+    <div class="dept-item" onclick="showDept('Extracurriculares')">Extracurriculares</div>
+    <div class="dept-item" onclick="showDept('Escolares')">Escolares</div>
+   <div class="dept-item" onclick="showDept('Direccion')">Dirección</div>
+  </div>
+
+  <div class="main-panel" id="panel">
+    <div class="welcome" id="welcome">
+      <img src="./fotosIA/logotec.jpg" class="welcome-logo">
+      <h1>Bienvenido al TecNM</h1>
+      <p>Selecciona un departamento en el menú lateral</p>
+      <p class="welcome-subtext">Tu asistente virtual está aquí para ayudarte</p>
+    </div>
+
+    <div id="deptContent" style="display:none; text-align:center;">
+      <h1 id="deptTitle"></h1>
+      <div class="grid" id="personGrid"></div>
+    </div>
+
+    <button class="ia-btn" onclick="openChat()">🤖 Soporte IA</button>
+  </div>
+</div>
+
+<div class="chat-modal" id="chatModal">
+<div class="chat-header">
+  Asistente IA TecNM
+  <button class="close-chat-btn" onclick="closeChat()">✕</button>
+</div>  
+<div class="chat-body" id="chatBody"></div>
+  <div class="chat-footer">
+    <input id="txt" type="text" placeholder="Escribe tu duda...">
+    <button onclick="send()">Enviar</button>
+  </div>
+</div>
+
+<button id="installBtn" style="display:none;"> Instalar App</button>
+
+<script src="app.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js")
+    .then(() => console.log("SW registrado"))
+    .catch(err => console.error("Error registrando SW:", err));
+}
+</script>
+
+</body>
+</html>
